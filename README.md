@@ -16,8 +16,8 @@ Every artifact is keyed to the original item identifier `subject::row` (row inde
 |---|---|---|
 | `audit-sample-400-master.csv` | The 400 audited items as released by TunisianMMLU (stratified over 44 subjects, seed 20260805, floor 4 per subject). | CC BY-NC-SA 4.0 (inherited) |
 | `annotations-400.csv` | Per-item labels from both annotators (six binary criteria, verdict, error origin), the adjudicated final verdict and origin, and annotator A's raw correction field. | CC BY 4.0 |
-| `audit-sample-400-corrected.csv` | The 389-item corrected subset exactly as evaluated in the paper (corrected text for the 333 FIXABLE items, unchanged text for the 56 OK items, 11 DISCARD items excluded). For 173 items the annotator's corrected option list sits inside the `question` field after `|||` and the `choices` field still holds the original options; see the note below. | CC BY-NC-SA 4.0 (derived) |
-| `audit-sample-400-corrected-repaired.csv` | The same subset with those 173 items split back into `question` and `choices` (corrected question for 329 items, corrected options for 172). Not used for the numbers in the paper. | CC BY-NC-SA 4.0 (derived) |
+| `audit-sample-400-corrected.csv` | The 389-item corrected subset exactly as evaluated in the paper (corrected text for the 333 FIXABLE items, unchanged text for the 56 OK items, 11 DISCARD items excluded). For 173 items the annotator's corrected option list sits inside the `question` field after `\|\|\|` and the `choices` field still holds the original options; see the note below. | CC BY-NC-SA 4.0 (derived) |
+| `audit-sample-400-corrected-repaired.csv` | The same subset with those 173 items split back into `question` and `choices` (across the 389 items: corrected question for 329, corrected options for 172). Not used for the numbers in the paper. | CC BY-NC-SA 4.0 (derived) |
 | `automatic-markers.csv` | Corpus-wide flag and repair-cost severity for all 21,500 items. | CC BY 4.0 |
 | `automatic_markers.py` | The scanner: patterns, exclusion list, counts. Running it reproduces `automatic-markers.csv` and the 63.4% corpus figure in the paper. | MIT |
 | `annotation-guideline.md` | The guideline given to both annotators, with worked examples drawn from outside the sample. | CC BY 4.0 |
@@ -34,9 +34,9 @@ Every artifact is keyed to the original item identifier `subject::row` (row inde
 
 ```bash
 uv sync --locked
-python3 build-audit-sample.py            # downloads the 44 parquet files (~4 MB)
-python3 automatic_markers.py             # corpus scan, writes automatic-markers.csv
-python3 paper_stats.py                   # Tables 2 and 3, McNemar, Holm, gap figures
+uv run python build-audit-sample.py      # downloads the 44 parquet files (~4 MB)
+uv run python automatic_markers.py       # corpus scan, writes automatic-markers.csv
+uv run python paper_stats.py            # Tables 2 and 3, McNemar, Holm, gap figures
 ```
 
 Model runs (see the docstring of `run_eval_litellm.py` for the exact commands per backend):
